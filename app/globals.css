@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-teal-50: #f2f9f4;
+  --color-teal-100: #e5f1e8;
+  --color-teal-200: #c6e0cd;
+  --color-teal-300: #91c5a0;
+  --color-teal-400: #5ba66e;
+  --color-teal-500: #31854b;
+  --color-teal-600: #1c773e;
+  --color-teal-700: #136b36;
+  --color-teal-800: #0e5229;
+  --color-teal-900: #0b3d20;
+  --color-teal-950: #082d18;
+  --color-amber-50: #f0f7fc;
+  --color-amber-100: #e3f0f9;
+  --color-amber-200: #c7e0f2;
+  --color-amber-300: #91bfe0;
+  --color-amber-400: #2874b2;
+  --color-amber-500: #286da3;
+  --color-amber-600: #1f5c8e;
+  --color-amber-700: #1b4f78;
+  --color-amber-800: #174364;
+  --color-amber-900: #133851;
+  --color-amber-950: #102f45;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
