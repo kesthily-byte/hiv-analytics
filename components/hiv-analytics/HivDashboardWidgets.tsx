@@ -24,7 +24,7 @@ export function SidebarMetricCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 transition-all duration-200 hover:bg-white hover:shadow-sm">
+    <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 sm:p-5 transition-all duration-200 hover:bg-white hover:shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${badgeBg}`}>
@@ -62,7 +62,7 @@ export function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <RevealCard className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+    <RevealCard className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 sm:p-5 lg:p-6">
       <p className="text-sm font-semibold text-slate-500">{title}</p>
       <h3 className="text-base font-bold text-slate-900 text-center mt-1 mb-4">{subtitle}</h3>
       {children}
@@ -85,9 +85,9 @@ export function TintedSummaryBox({
   const isNumeric = !isNaN(numericVal) && value.trim() !== '';
 
   return (
-    <div className={`${bg} rounded-xl p-4 transition-transform duration-200 hover:-translate-y-0.5`}>
+    <div className={`${bg} rounded-xl p-3.5 sm:p-5 transition-transform duration-200 hover:-translate-y-0.5`}>
       <p className="text-sm font-medium text-slate-600">{label}</p>
-      <p className={`text-2xl font-bold mt-1.5 ${text}`}>
+      <p className={`text-xl sm:text-2xl lg:text-3xl font-bold mt-1.5 break-words ${text}`}>
         {isNumeric ? <AnimatedCounter value={numericVal} /> : value}
       </p>
     </div>
@@ -116,7 +116,7 @@ export function DonutCard({
   const hasData = yesVal > 0 || noVal > 0;
 
   return (
-    <RevealCard className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col items-center text-center">
+    <RevealCard className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 sm:p-5 flex flex-col items-center text-center">
       <p className="text-sm font-semibold text-slate-700">{question}</p>
       <p className="text-xs font-bold text-slate-500 mt-1 mb-2">{subtitle}</p>
       <div className="h-44 w-full">

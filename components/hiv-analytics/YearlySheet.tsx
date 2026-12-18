@@ -203,7 +203,7 @@ export default function YearlySheet() {
         </div>
       )}
 
-      <div className="px-6 py-4 bg-slate-50 border-b border-slate-300 flex flex-wrap items-center justify-between gap-4">
+      <div className="px-3 sm:px-6 py-4 bg-slate-50 border-b border-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-800">
             Year-Wise HIV &amp; Testing Sheet (1993 – {rows[rows.length - 1]?.year})
@@ -213,7 +213,7 @@ export default function YearlySheet() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="grid grid-cols-1 sm:flex w-full sm:w-auto items-stretch sm:items-center gap-2.5">
           <button
             type="button"
             onClick={handleAddYear}
@@ -232,8 +232,8 @@ export default function YearlySheet() {
         </div>
       </div>
 
-      <div className="overflow-x-auto max-h-[620px]">
-        <table className="w-full border-collapse text-sm select-none">
+      <div className="w-full overflow-x-auto max-h-[620px]">
+        <table className="w-full min-w-[640px] border-collapse text-sm select-none whitespace-nowrap">
           <thead className="sticky top-0 z-10">
             <tr className="bg-slate-200 text-slate-700 text-xs font-bold uppercase border-b border-slate-300">
               <th className="border-r border-slate-300 px-4 py-2.5 text-center w-24">Year</th>
@@ -297,7 +297,7 @@ export default function YearlySheet() {
         </table>
       </div>
 
-      <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-300 flex justify-between items-center">
+      <div className="px-3 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-300 flex flex-col-reverse sm:flex-row sm:justify-between items-stretch sm:items-center gap-2">
         <button
           type="button"
           onClick={handleAddYear}

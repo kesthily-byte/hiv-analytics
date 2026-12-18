@@ -77,26 +77,26 @@ export default function HivAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen w-full overflow-x-hidden bg-slate-50 text-slate-900">
       <header className="bg-emerald-800 text-white shadow">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold">HIV Analytics — Data Entry</h1>
             <p className="text-xs text-emerald-100">
               Manage indicators, Dzongkhag data, and annual case trends
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Link
               href="/"
-              className="px-4 py-2 text-sm font-medium bg-emerald-700 hover:bg-emerald-600 rounded-lg"
+              className="px-4 py-2 text-center text-sm font-medium bg-emerald-700 hover:bg-emerald-600 rounded-lg"
             >
               ← Public Dashboard
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="px-4 py-2 text-sm font-medium bg-red-600 hover:bg-red-700 rounded-lg cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 text-sm font-medium bg-red-600 hover:bg-red-700 rounded-lg cursor-pointer"
             >
               Sign Out
             </button>
@@ -104,7 +104,7 @@ export default function HivAdminPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-8 space-y-6">
+      <main className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
         {toast && (
           <div
             className={`p-4 rounded-lg border text-sm font-medium ${

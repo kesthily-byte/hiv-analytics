@@ -126,7 +126,7 @@ export default function BhutanDzongkhagMap({
 
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col justify-between w-full">
+    <div className="w-full overflow-hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
@@ -137,6 +137,19 @@ export default function BhutanDzongkhagMap({
           </p>
         </div>
       </div>
+
+      <select
+        value={selectedName}
+        onChange={(e) => setSelectedName(e.target.value)}
+        aria-label="Select Dzongkhag"
+        className="block lg:hidden w-full mb-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800"
+      >
+        {featuresWithPaths.map((item) => (
+          <option key={item.id} value={item.name}>
+            {item.name}
+          </option>
+        ))}
+      </select>
 
       <div
         onMouseMove={(e) => {
@@ -174,11 +187,11 @@ export default function BhutanDzongkhagMap({
         )}
 
                {!geoJson ? (
-          <div className="h-[400px] flex items-center justify-center text-sm text-slate-400">
+          <div className="h-[240px] sm:h-[300px] lg:h-[350px] flex items-center justify-center text-sm text-slate-400">
             Loading Bhutan 20-Dzongkhag map...
           </div>
         ) : (
-          <svg viewBox="0 0 900 400" className="w-full h-[400px]">
+          <svg viewBox="50 20 800 360" className="w-full h-auto max-h-[260px] sm:max-h-[380px] lg:max-h-[460px]">
             {featuresWithPaths.map((item) => {
               const isSelected = item.name.toLowerCase() === selectedName.toLowerCase();
               const isHovered = hoveredName?.toLowerCase() === item.name.toLowerCase();
@@ -204,7 +217,7 @@ export default function BhutanDzongkhagMap({
                       fontSize="10"
                       fontWeight={isSelected || isHovered ? '700' : '600'}
                       fill={item.val > 50 ? '#ffffff' : '#0f172a'}
-                      pointerEvents="none"
+                      className="hidden md:block pointer-events-none"
                     >
                       {item.name}
                     </text>
@@ -217,13 +230,13 @@ export default function BhutanDzongkhagMap({
           
         )}
                 {/* Color Intensity Legend */}
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/90 border border-slate-200/80 px-3 py-2 text-xs">
+        <div className="mt-2 grid grid-cols-2 xs:grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 rounded-lg bg-white/90 border border-slate-200/80 px-3 py-2 text-xs sm:text-sm">
           <span className="font-semibold text-slate-700">
                     National HIV Cases Intensity:
           </span>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="col-span-2 xs:col-span-3 grid grid-cols-2 xs:grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
             {colorBins.map((bin) => (
-              <div key={bin.label} className="flex items-center gap-1.5">
+              <div key={bin.label} className="flex items-center gap-1.5 whitespace-nowrap">
                 <span
                   className="inline-block w-3.5 h-3.5 rounded-xs border border-slate-400/60"
                   style={{ backgroundColor: bin.color }}
@@ -231,7 +244,7 @@ export default function BhutanDzongkhagMap({
                 <span className="text-slate-600 font-medium">{bin.label}</span>
               </div>
             ))}
-            <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
+            <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200 whitespace-nowrap">
               <span className="inline-block w-3.5 h-3.5 rounded-xs border-2 border-amber-600 bg-transparent" />
               <span className="text-slate-600 font-medium">Selected</span>
             </div>
@@ -242,7 +255,7 @@ export default function BhutanDzongkhagMap({
 
       {activeStat && (
         <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
             <div>
               <h3 className="text-base font-bold text-slate-900">{activeStat.dzongkhag} Dzongkhag</h3>
               <p className="text-xs text-slate-500">{activeStat.region} Region</p>

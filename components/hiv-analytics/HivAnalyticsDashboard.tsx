@@ -39,10 +39,10 @@ const BhutanDzongkhagMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full rounded-2xl border border-slate-200/80 bg-white p-6">
+      <div className="w-full rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-5 lg:p-6">
         <div className="mb-4 h-5 w-56 animate-pulse rounded bg-slate-200" />
         <div className="h-10 w-72 animate-pulse rounded bg-slate-100" />
-        <div className="mt-4 h-[400px] animate-pulse rounded-xl bg-slate-100" />
+        <div className="mt-4 h-[240px] sm:h-[300px] lg:h-[350px] animate-pulse rounded-xl bg-slate-100" />
       </div>
     ),
   }
@@ -53,10 +53,10 @@ const YearlyTrendChart = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full rounded-2xl border border-slate-200/80 bg-white p-6">
+      <div className="w-full rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-5 lg:p-6">
         <div className="mb-4 h-5 w-64 animate-pulse rounded bg-slate-200" />
         <div className="h-9 w-full animate-pulse rounded bg-slate-100" />
-        <div className="mt-4 h-[440px] animate-pulse rounded-xl bg-slate-100" />
+        <div className="mt-4 h-[240px] sm:h-[300px] lg:h-[350px] animate-pulse rounded-xl bg-slate-100" />
       </div>
     ),
   }
@@ -204,8 +204,8 @@ export default function HivAnalyticsDashboard({
   const diagnosisData = useMemo(() => getCategoryData('modes_of_diagnosis'), [periodRows]);
   const occupationData = useMemo(() => getCategoryData('occupational_background'), [periodRows]);
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 pb-16">
-      <div className="max-w-[1640px] mx-auto px-4 sm:px-6 lg:px-10 pt-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f8fafc] text-slate-800 pb-16">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full">
@@ -215,7 +215,7 @@ export default function HivAnalyticsDashboard({
               Bhutan HIV/AIDS Epidemiological Analytics
             </h1>
           </div>
-          <div className="text-sm text-slate-600 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-2xs">
+          <div className="w-full sm:w-auto text-sm text-slate-600 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-2xs">
             Active Reporting Period:{' '}
             <span className="font-bold text-slate-900">{selectedPeriod}</span>
           </div>
@@ -403,7 +403,7 @@ export default function HivAnalyticsDashboard({
                   selectedCategories.includes('distribution_by_sex')) && (
                   <section className="space-y-4">
                     <h2 className="text-xl font-bold text-slate-900">H1. Demographic Distribution</h2>
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
                       {selectedCategories.includes('age_group') && (
                         <ChartCard
                           title="Age Distribution of Cases"
@@ -412,7 +412,7 @@ export default function HivAnalyticsDashboard({
                           {ageData.length === 0 ? (
                             <EmptyState period={selectedPeriod} />
                           ) : (
-                            <div className="h-72 w-full">
+                            <div className="h-[240px] sm:h-[300px] lg:h-[350px] w-full">
                               <ResponsiveContainer width="100%" height="100%">
                                 <BarChart
                                   data={ageData}
@@ -448,7 +448,7 @@ export default function HivAnalyticsDashboard({
                           {sexData.length === 0 ? (
                             <EmptyState period={selectedPeriod} />
                           ) : (
-                            <div className="h-72 w-full">
+                            <div className="h-[240px] sm:h-[300px] lg:h-[350px] w-full">
                               <ResponsiveContainer width="100%" height="100%">
                                 <BarChart
                                   data={sexData}
@@ -479,7 +479,7 @@ export default function HivAnalyticsDashboard({
                     <h2 className="text-xl font-bold text-slate-900">
                       H2. Transmission &amp; Diagnosis Pathways
                     </h2>
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
                       {selectedCategories.includes('mode_of_transmission') && (
                         <ChartCard
                           title="Mode of Transmission"
@@ -488,7 +488,7 @@ export default function HivAnalyticsDashboard({
                           {transmissionData.length === 0 ? (
                             <EmptyState period={selectedPeriod} />
                           ) : (
-                            <div className="h-72 w-full">
+                            <div className="h-[240px] sm:h-[300px] lg:h-[350px] w-full">
                               <ResponsiveContainer width="100%" height="100%">
                                 <BarChart
                                   data={transmissionData}
@@ -524,7 +524,7 @@ export default function HivAnalyticsDashboard({
                           {diagnosisData.length === 0 ? (
                             <EmptyState period={selectedPeriod} />
                           ) : (
-                            <div className="h-72 w-full">
+                            <div className="h-[240px] sm:h-[300px] lg:h-[350px] w-full">
                               <ResponsiveContainer width="100%" height="100%">
                                 <BarChart
                                   data={diagnosisData}
@@ -566,7 +566,7 @@ export default function HivAnalyticsDashboard({
                       {occupationData.length === 0 ? (
                         <EmptyState period={selectedPeriod} />
                       ) : (
-                        <div className="h-80 w-full">
+                        <div className="h-[240px] sm:h-[300px] lg:h-[350px] w-full">
                           <ResponsiveContainer width="100%" height="100%">
                             <BarChart
                               data={occupationData}
@@ -600,11 +600,11 @@ export default function HivAnalyticsDashboard({
                     H4. Care Cascade &amp; Treatment Coverage
                   </h2>
 
-                  <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                  <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 sm:p-5 lg:p-6">
                     <p className="text-base font-bold text-slate-800 mb-4">
                       National Care Cascade Summary ({selectedPeriod})
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                       <TintedSummaryBox
                         label="Total PLHIV in Country"
                         value={plhivInCountry.toLocaleString()}
@@ -632,7 +632,7 @@ export default function HivAnalyticsDashboard({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <DonutCard
                       question="Are PLHIV receiving ART?"
                       subtitle="ART Coverage in Country"

@@ -84,8 +84,8 @@ export default function DzongkhagExcelTable({
   const totLhakAll = totLhakMale + totLhakFemale;
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-sm select-none">
+    <div className="w-full overflow-x-auto">
+      <table className="w-full min-w-[760px] border-collapse text-sm select-none whitespace-nowrap">
         <thead>
           <tr className="bg-slate-200 text-slate-700 text-xs uppercase border-b border-slate-300">
             <th rowSpan={2} className="border-r border-slate-300 px-2 py-2 text-center w-10">#</th>

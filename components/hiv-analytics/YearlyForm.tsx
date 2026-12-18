@@ -157,7 +157,7 @@ export default function YearlyForm({ rows, onSaved, onNotify }: Props) {
       onSubmit={handleSaveAll}
       className="bg-white rounded-xl shadow-sm border border-slate-300 overflow-hidden"
     >
-      <div className="px-6 py-4 bg-slate-50 border-b border-slate-300 flex flex-wrap items-center justify-between gap-4">
+      <div className="px-3 sm:px-6 py-4 bg-slate-50 border-b border-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-800">
             Year-Wise HIV Cases Sheet (Since 1993)
@@ -167,11 +167,11 @@ export default function YearlyForm({ rows, onSaved, onNotify }: Props) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="grid grid-cols-1 sm:flex w-full sm:w-auto items-stretch sm:items-center gap-2.5">
           <button
             type="button"
             onClick={handleAddYear}
-            className="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold rounded-lg"
+            className="w-full sm:w-auto px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold rounded-lg"
           >
             + Add Next Year
           </button>
@@ -180,7 +180,7 @@ export default function YearlyForm({ rows, onSaved, onNotify }: Props) {
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-lg shadow-sm"
+              className="w-full sm:w-auto px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-lg shadow-sm"
             >
               Edit Sheet
             </button>
@@ -188,7 +188,7 @@ export default function YearlyForm({ rows, onSaved, onNotify }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg shadow-sm disabled:opacity-50"
+              className="w-full sm:w-auto px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg shadow-sm disabled:opacity-50"
             >
               {saving ? 'Saving...' : 'Save All Years'}
             </button>
@@ -196,8 +196,8 @@ export default function YearlyForm({ rows, onSaved, onNotify }: Props) {
         </div>
       </div>
 
-      <div className="overflow-x-auto max-h-[600px]">
-        <table className="w-full border-collapse text-sm select-none">
+      <div className="w-full overflow-x-auto max-h-[600px]">
+        <table className="w-full min-w-[640px] border-collapse text-sm select-none whitespace-nowrap">
           <thead className="sticky top-0 z-10">
             <tr className="bg-slate-200 text-slate-700 text-xs font-bold uppercase border-b border-slate-300">
               <th className="border-r border-slate-300 px-3 py-2.5 text-center w-24">Year</th>
@@ -258,11 +258,11 @@ export default function YearlyForm({ rows, onSaved, onNotify }: Props) {
       </div>
 
       {isEditing && (
-        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-300 flex justify-end">
+        <div className="px-3 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-300 flex">
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg shadow-sm disabled:opacity-50"
+            className="w-full sm:w-auto sm:ml-auto px-6 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg shadow-sm disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save All Years'}
           </button>

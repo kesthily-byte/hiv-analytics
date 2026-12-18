@@ -53,7 +53,7 @@ export default function YearlyTrendChart({
   const showAnnualNew = activeMetrics.includes('annualNew');
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col justify-between gap-4">
+    <div className="w-full overflow-hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between gap-4">
       <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
@@ -65,7 +65,7 @@ export default function YearlyTrendChart({
         </div>
 
         {/* Comparison Presets + Individual Toggles */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
           <button
             type="button"
             onClick={() => setActiveMetrics(['cumulative', 'annualNew'])}
@@ -107,17 +107,17 @@ export default function YearlyTrendChart({
         </div>
       </div>
 
-      <div className="h-[440px] w-full">
+      <div className="h-[240px] sm:h-[300px] lg:h-[350px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
             data={chartRows}
-            margin={{ top: 12, right: 16, left: 0, bottom: 20 }}
+            margin={{ top: 10, right: 8, left: 0, bottom: 12 }}
           >
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
             <XAxis
               dataKey="year"
-              tick={{ fontSize: 11, fill: '#475569' }}
-              interval={0}
+              tick={{ fontSize: 10, fill: '#475569' }}
+              interval="preserveStartEnd"
               angle={-35}
               textAnchor="end"
               height={45}
@@ -133,7 +133,11 @@ export default function YearlyTrendChart({
                 fontSize: '13px',
               }}
             />
-            <Legend wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }} />
+            <Legend
+              align="center"
+              verticalAlign="bottom"
+              wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }}
+            />
 
             {showCumulative && (
               <Bar

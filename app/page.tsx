@@ -1,5 +1,9 @@
 import HivAnalyticsPage from "./hiv-analytics/page";
 
 export default function Home() {
-  return <HivAnalyticsPage />;
+  return (
+    <div className="w-full overflow-x-hidden">
+      <HivAnalyticsPage />
+    </div>
+  );
 }

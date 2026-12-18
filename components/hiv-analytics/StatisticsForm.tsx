@@ -277,16 +277,16 @@ export default function StatisticsForm() {
       : DEFAULT_SECTIONS.filter((s) => s.category === activeFilter);
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-wrap items-end gap-4">
-          <div>
+      <div className="bg-white border border-gray-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 w-full">
+          <div className="w-full">
             <label className="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">
               Reporting Year
             </label>
             <select
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
-              className="border border-gray-300 rounded-lg px-3.5 py-2 text-sm font-medium text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full border border-gray-300 rounded-lg px-3.5 py-2 text-sm font-medium text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
             >
               {YEARS_LIST.map((y) => (
                 <option key={y} value={y}>
@@ -296,11 +296,11 @@ export default function StatisticsForm() {
             </select>
           </div>
 
-          <div>
+          <div className="w-full">
             <label className="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">
               Bi-Annual Period
             </label>
-            <div className="inline-flex rounded-lg border border-gray-300 overflow-hidden">
+            <div className="grid grid-cols-1 xs:grid-cols-2 sm:inline-grid sm:grid-cols-2 rounded-lg border border-gray-300 overflow-hidden w-full sm:w-auto">
               {(['Mid-Year (June)', 'Year-End (December)'] as PeriodOption[]).map((period) => (
                 <button
                   key={period}
@@ -318,14 +318,14 @@ export default function StatisticsForm() {
             </div>
           </div>
 
-          <div>
+          <div className="w-full">
             <label className="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">
               Filter Breakdown Table
             </label>
             <select
               value={activeFilter}
               onChange={(e) => setActiveFilter(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3.5 py-2 text-sm text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full border border-gray-300 rounded-lg px-3.5 py-2 text-sm text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
             >
               <option value="ALL">All Breakdown Tables (6)</option>
               {DEFAULT_SECTIONS.map((s) => (
@@ -341,7 +341,7 @@ export default function StatisticsForm() {
           type="button"
           onClick={handleSaveAll}
           disabled={saving || loading}
-          className="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-lg text-sm shadow-sm transition cursor-pointer"
+          className="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-lg text-sm shadow-sm transition cursor-pointer"
         >
           {saving ? 'Saving...' : `Save ${reportingPeriodLabel} Data`}
         </button>
@@ -394,8 +394,8 @@ export default function StatisticsForm() {
                   </button>
                 </div>
 
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full min-w-[700px] text-sm text-left whitespace-nowrap">
                     <thead className="bg-gray-50/70 text-xs uppercase text-gray-500 border-b border-gray-200">
                       <tr>
                         <th className="px-5 py-2.5 w-2/5">Indicator / Sub-Category</th>
